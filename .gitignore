@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# PyInstaller / Inno Setup build artifacts
+build/
+dist/
+*.spec
+
+# Runtime / Download artifacts
+*.hfpart
+*.fastresume
+*.torrent
+downloads.json
+torrents.json
+
+# IDE
+.vscode/
+.idea/

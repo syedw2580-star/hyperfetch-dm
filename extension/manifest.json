@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "HyperFetch DM Connector",
+  "version": "1.0.0",
+  "description": "Send browser downloads and detected HLS/MP4 video streams directly to HyperFetch DM.",
+  "permissions": ["downloads", "webRequest", "activeTab", "storage"],
+  "host_permissions": ["http://127.0.0.1:45777/*", "<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HyperFetch DM"
+  }
+}

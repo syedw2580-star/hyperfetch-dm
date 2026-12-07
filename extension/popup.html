@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      width: 340px;
+      margin: 0;
+      padding: 14px;
+      background: #0b1120;
+      color: #e2e8f0;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 13px;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .title { font-weight: 700; font-size: 14px; color: #f8fafc; }
+    .badge { padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+    .ok { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .off { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .card { background: #111827; border: 1px solid #1e293b; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+    .media-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid #1e293b; }
+    .media-item:last-child { border-bottom: none; }
+    .url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: #94a3b8; max-width: 210px; }
+    button { background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-weight: 600; font-size: 11px; }
+    button:hover { background: #3b82f6; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <span class="title">HyperFetch DM</span>
+    <span id="statusBadge" class="badge off">Checking...</span>
+  </div>
+  <div class="card row">
+    <label for="interceptChk">Intercept browser downloads</label>
+    <input type="checkbox" id="interceptChk" />
+  </div>
+  <div class="card">
+    <div style="font-weight:600; margin-bottom:6px; color:#94a3b8;">Detected Video / Media Streams</div>
+    <div id="mediaList" style="color:#64748b; font-size:12px;">No streams detected on this tab yet.</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
