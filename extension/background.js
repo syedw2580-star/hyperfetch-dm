@@ -22,10 +22,20 @@ async function sendToHyperFetch(payload) {
   return res.ok;
 }
 
-// Intercept file downloads when enabled
+const recentUrls = new Map();
+
+// Intercept ONLY newly started, in-progress file downloads (ignore browser history/sync items)
 chrome.downloads.onCreated.addListener(async (item) => {
+  if (item.state !== "in_progress") return;
+  const startedMs = item.startTime ? Date.parse(item.startTime) : Date.now();
+  if (!Number.isFinite(startedMs) || Date.now() - startedMs > 15000) return;
+
   const url = item.finalUrl || item.url;
   if (!url || !/^https?:\/\//i.test(url)) return;
+
+  const now = Date.now();
+  if (recentUrls.has(url) && now - recentUrls.get(url) < 10000) return;
+  recentUrls.set(url, now);
 
   const { interceptEnabled = true } = await chrome.storage.local.get("interceptEnabled");
   if (!interceptEnabled) return;
